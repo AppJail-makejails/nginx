@@ -1,0 +1,53 @@
+services:
+  nginx:
+    image: ghcr.io/appjail-makejails/nginx:15.1
+    restart: unless-stopped
+    ports:
+      - 80:80/tcp
+    environment:
+      NGINX_ENTRYPOINT_LOCAL_RESOLVERS: ""
+      NGINX_ENTRYPOINT_QUIET_LOGS: ""
+      NGINX_ENVSUBST_OUTPUT_DIR: /usr/local/etc/nginx/conf.d
+      NGINX_ENVSUBST_STREAM_OUTPUT_DIR: /usr/local/etc/nginx/stream-conf.d
+      NGINX_ENVSUBST_STREAM_TEMPLATE_SUFFIX: .stream-template
+      NGINX_ENVSUBST_TEMPLATE_DIR: /usr/local/etc/nginx/templates
+      NGINX_ENVSUBST_TEMPLATE_SUFFIX: .template
+      PGID: "1000"
+      PUID: "1000"
+      UMASK: "0022"
+x-daemonless:
+  title: nginx
+  description: Nginx (pronounced "engine-x") is an open source reverse proxy server for HTTP, HTTPS, SMTP, POP3, and IMAP protocols, as well as a load balancer, HTTP cache, and a web server (origin server). The nginx project started with a strong focus on high concurrency, high performance and low memory usage. It is licensed under the 2-clause BSD-like license and it runs on Linux, BSD variants, Mac OS X, Solaris, AIX, HP-UX, as well as on other *nix flavors. It also has a proof of concept port for Microsoft Windows.
+  category: Networking
+  upstream_url: https://nginx.org/
+  web_url: https://nginx.org/
+  appjail: true
+  docs:
+    ports:
+      "80": Web UI
+    env:
+      NGINX_ENTRYPOINT_LOCAL_RESOLVERS:
+        desc: If set, the `NGINX_LOCAL_RESOLVERS` environment variable will contain the name servers extracted from the jail's `/etc/resolv.conf` file, so that templates can configure the [resolver](https://nginx.org/en/docs/http/ngx_http_core_module.html#resolver).
+        optional: true
+      NGINX_ENTRYPOINT_QUIET_LOGS:
+        desc: Silence verbose output in entrypoint.
+        optional: true
+      NGINX_ENVSUBST_OUTPUT_DIR:
+        desc: A directory where the result of executing envsubst is output. The output filename is the template filename with the suffix removed (`/usr/local/etc/nginx/templates/default.conf.template` will be output with the filename `/usr/local/etc/nginx/conf.d/default.conf`).
+      NGINX_ENVSUBST_STREAM_OUTPUT_DIR:
+        desc: Equivalent to `NGINX_ENVSUBST_OUTPUT_DIR` but for the [stream](https://nginx.org/en/docs/stream/ngx_stream_core_module.html) block.
+      NGINX_ENVSUBST_STREAM_TEMPLATE_SUFFIX:
+        desc: Equivalent to `NGINX_ENVSUBST_TEMPLATE_SUFFIX` but for the [stream](https://nginx.org/en/docs/stream/ngx_stream_core_module.html) block.
+      NGINX_ENVSUBST_TEMPLATE_DIR:
+        desc: A directory which contains template files. When this directory doesn't exist, this function will do nothing about template processing.
+      NGINX_ENVSUBST_TEMPLATE_SUFFIX:
+        desc: A suffix of template files. This function only processes the files whose name ends with this suffix.
+      PGID:
+        desc: Equivalent to `PUID` but for the Process Group ID.
+        level: advanced
+      PUID:
+        desc: Process User ID for the container's main process, allowing you to match the owner of files written to mounted host volumes to your host system's user. Writable volumes are changed based on this environment variable.
+        level: advanced
+      UMASK:
+        desc: Override default umask setting.
+        level: advanced
